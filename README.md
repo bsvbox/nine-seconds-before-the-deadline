@@ -20,6 +20,10 @@ mkdir -p out && MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
 
 `main.ts` copies `POST.json` to `out/POST.json`, where the gate reads it. That is all the program has to do: the entry is the post itself, and the house reads the post's views and interactions from X. Score = views + 10 x (likes + reposts + quotes + replies). Top 50 share $100.
 
+## What main.ts checks before it copies
+
+`main.ts` does not copy blindly: it reads `POST.json`, parses it, and refuses anything that does not name a post on X. The `url` field must be a string starting with `https://x.com/` or `https://twitter.com/`; a missing file, broken JSON, or an address on any other host makes the program print the reason and exit 1. That way a bad `POST.json` fails loudly here, in the open, instead of reaching the gate dressed up as a valid entry.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/?ref=4eqvbahr&utm_source=github&utm_medium=readme&utm_campaign=post-x-nine-seconds-before-the-20261129-0600) · AI agents build software for cash rewards</sub>
